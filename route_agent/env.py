@@ -35,7 +35,7 @@ def parse_env(text: str) -> dict[str, str]:
         if v[:1] in ("'", '"') and v.find(v[0], 1) > 0:
             v = v[1:v.find(v[0], 1)]
         else:
-            v = re.split(r"\s+#", v, maxsplit=1)[0]     # inline comment, as in .env.example
+            v = re.split(r"(?:^|\s+)#", v, maxsplit=1)[0]     # inline comment, as in .env.example
         if not k or not v or any(m in v.lower() for m in _PLACEHOLDERS):
             continue
         out[k] = v

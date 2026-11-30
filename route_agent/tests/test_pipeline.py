@@ -1464,6 +1464,8 @@ class TestProviders(unittest.TestCase):
                 "QUOTED='a # b'  # trailing\nHASH=pa#ss\n")
         self.assertEqual(parse_env(text), {"ROUTEAGENT_ANTHROPIC_EFFORT": "medium", "PCBWORLD_ROOT": "/opt/PCBWorld",
                                            "QUOTED": "a # b", "HASH": "pa#ss"})
+        # a key left empty with only a comment after it sets nothing
+        self.assertEqual(parse_env("EMPTY=   # not set\nBARE=#x\nKEPT=v\n"), {"KEPT": "v"})
 
     def test_cli_global_replay_and_status(self):
         from route_agent.cli.pipeline import build_parser

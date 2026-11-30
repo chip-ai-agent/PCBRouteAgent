@@ -87,8 +87,7 @@ git clone -b multi-engine https://github.com/chip-ai-agent/PCBRouteAgent.git
 git fetch origin && git checkout multi-engine
 ```
 
-Allegro 支持目前是实验性的：桥脚本的各条命令已在 OrCAD X 26.1 上手工核对过，但还没有在真实安装上
-完整布通过一块板。当前状态见该分支的 `docs/engines/allegro_zh.md`。
+Allegro 支持目前是实验性的：桥脚本的各条命令已在 OrCAD X 26.1 上手工核对过。详见该分支的 `docs/engines/allegro_zh.md`。
 
 注意：Allegro 的 API 经常不稳定。如果运行超时，可能需要重试；这是 Allegro 一侧的问题，我们这边无法优化。
 

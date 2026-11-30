@@ -93,9 +93,8 @@ git clone -b multi-engine https://github.com/chip-ai-agent/PCBRouteAgent.git
 git fetch origin && git checkout multi-engine
 ```
 
-Allegro support is experimental: the bridge commands have been checked by hand on OrCAD X 26.1, but a
-board has not yet been routed end to end on a real installation. See `docs/engines/allegro.md` on that
-branch for the current state.
+Allegro support is experimental: the bridge commands have been checked by hand on OrCAD X 26.1. See
+`docs/engines/allegro.md` on that branch for details.
 
 Note: Allegro's API is often unstable. If a run times out, you may need to retry it; this is on
 Allegro's side and we cannot optimise it.

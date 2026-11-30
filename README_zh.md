@@ -9,6 +9,10 @@ Yue Zhang, Jilei Sun, Liqiang Jing, Yijie Wei, Ruohan Yang
 
 论文的官方代码。[论文](https://arxiv.org/abs/2611.08175) | [项目主页](https://chip-ai-agent.github.io/research/pcbrouteagent)
 
+> **更新（2026-11）：** [`multi-engine`](https://github.com/chip-ai-agent/PCBRouteAgent/tree/multi-engine)
+> 分支提供了对 Cadence Allegro / OrCAD X 的实验性支持。想用 Allegro 请切换到该分支，
+> 详见下文[其他布线引擎](#其他布线引擎cadence-allegro)。
+
 ## 方法
 
 <p align="center"><img src="doc/method.png" alt="PCBRouteAgent 总览" width="100%"></p>

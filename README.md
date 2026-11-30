@@ -9,6 +9,10 @@ Yue Zhang, Jilei Sun, Liqiang Jing, Yijie Wei, Ruohan Yang
 
 Official code for the paper. [Paper](https://arxiv.org/abs/2611.08175) | [Project page](https://chip-ai-agent.github.io/research/pcbrouteagent)
 
+> **Update (2026-11):** experimental support for Cadence Allegro / OrCAD X is available on the
+> [`multi-engine`](https://github.com/chip-ai-agent/PCBRouteAgent/tree/multi-engine) branch. To use Allegro,
+> switch to that branch; see [Other routing engines](#other-routing-engines-cadence-allegro) below.
+
 ## Method
 
 <p align="center"><img src="doc/method.png" alt="Overview of PCBRouteAgent" width="100%"></p>

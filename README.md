@@ -97,6 +97,9 @@ Allegro support is experimental: the bridge commands have been checked by hand o
 board has not yet been routed end to end on a real installation. See `docs/engines/allegro.md` on that
 branch for the current state.
 
+Note: Allegro's API is often unstable. If a run times out, you may need to retry it; this is on
+Allegro's side and we cannot optimise it.
+
 ## Citation
 
 ```bibtex

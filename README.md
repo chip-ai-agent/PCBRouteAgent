@@ -76,6 +76,23 @@ python scripts/summarize.py runs/<run>                    # result table of a fi
 python -m route_agent.cli.pipeline score runs/one/routed.kicad_pcb --reward-config drc_dense_errors_only_eval
 ```
 
+## Other routing engines (Cadence Allegro)
+
+The `main` branch is the code of the paper and routes with KiCad through PCBWorld. The
+[`multi-engine`](https://github.com/chip-ai-agent/PCBRouteAgent/tree/multi-engine) branch turns the routing
+engine into a plug-in and adds Cadence Allegro / OrCAD X (through a SKILL bridge) and a pure-Python
+simulator next to KiCad. To use Allegro, switch to that branch:
+
+```bash
+git clone -b multi-engine https://github.com/chip-ai-agent/PCBRouteAgent.git
+# or, in an existing checkout:
+git fetch origin && git checkout multi-engine
+```
+
+Allegro support is experimental: the bridge commands have been checked by hand on OrCAD X 26.1, but a
+board has not yet been routed end to end on a real installation. See `docs/engines/allegro.md` on that
+branch for the current state.
+
 ## Citation
 
 ```bibtex

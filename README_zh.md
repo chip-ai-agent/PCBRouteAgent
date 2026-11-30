@@ -70,6 +70,22 @@ python scripts/summarize.py runs/<run>                    # 打印某次运行�
 python -m route_agent.cli.pipeline score runs/one/routed.kicad_pcb --reward-config drc_dense_errors_only_eval
 ```
 
+## 其他布线引擎（Cadence Allegro）
+
+`main` 分支是论文对应的代码，通过 PCBWorld 用 KiCad 布线。
+[`multi-engine`](https://github.com/chip-ai-agent/PCBRouteAgent/tree/multi-engine) 分支把布线引擎做成了插件，
+在 KiCad 之外增加了 Cadence Allegro / OrCAD X（通过 SKILL 桥脚本）和一个纯 Python 的模拟引擎。
+想用 Allegro，请切换到这个分支：
+
+```bash
+git clone -b multi-engine https://github.com/chip-ai-agent/PCBRouteAgent.git
+# 或者在已有的仓库里：
+git fetch origin && git checkout multi-engine
+```
+
+Allegro 支持目前是实验性的：桥脚本的各条命令已在 OrCAD X 26.1 上手工核对过，但还没有在真实安装上
+完整布通过一块板。当前状态见该分支的 `docs/engines/allegro_zh.md`。
+
 ## 引用
 
 ```bibtex

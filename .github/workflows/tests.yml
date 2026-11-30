@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    # engine-neutral code, the sim engine and the Allegro engine against its protocol fake:
+    # no EDA tool, no PCBWorld sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e . ruff
+      - run: >
+          ruff check route_agent/core route_agent/engines route_agent/loop/netstage.py route_agent/testing
+          route_agent/global_planner route_agent/tests/test_conformance.py route_agent/tests/test_registry.py
+          route_agent/tests/test_allegro.py route_agent/tests/test_netstage.py route_agent/tests/test_packaging.py route_agent/tests/test_kit.py
+      - run: >
+          python -m unittest -v
+          route_agent.tests.test_conformance route_agent.tests.test_registry route_agent.tests.test_allegro
+          route_agent.tests.test_netstage route_agent.tests.test_packaging route_agent.tests.test_kit
+
+  kicad:
+    # the whole suite; the KiCad tests run on a KiCadEngine test double and need PCBWorld's
+    # Python sources (submodule), not the built engine
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[test]"
+      - run: python -m unittest discover -s route_agent/tests -v
